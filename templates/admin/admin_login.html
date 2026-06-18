@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Admin Login | SmartCart{% endblock %}
+
+{% block content %}
+<main class="page-card">
+    <p class="eyebrow">Admin Access</p>
+    <h2>Admin Login</h2>
+    <p class="subtitle">Sign in to continue managing your SmartCart inventory.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/admin-login">
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="admin@example.com" required>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" type="submit">Login</button>
+            <a class="btn btn-secondary" href="/admin-signup">Create account</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

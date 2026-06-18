@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+    <nav class="navbar"><a class="brand" href="/user-dashboard">SmartCart</a><div class="nav-links"><a href="/user/products">Products</a><a href="/user/cart">Cart</a><a href="/user/my-orders">Orders</a><a href="/user-logout">Logout</a></div></nav>
+    <main class="main-content"><div class="container">
+        <section class="detail-card" style="max-width:520px; margin:0 auto; text-align:center;">
+            <p class="eyebrow">Payment complete</p>
+            <h2 class="title" style="color:#bbf7d0;">Payment Successful!</h2>
+            <p class="subtitle">Your order has been confirmed and is ready for processing.</p>
+            <p><strong>Payment ID:</strong> {{ payment_id }}</p>
+            <p><strong>Order ID:</strong> {{ order_id }}</p>
+            <a class="btn btn-primary" href="/user/products">Continue Shopping</a>
+        </section>
+    </div></main>
+    <footer class="footer">© 2026 SmartCart</footer>
+</div>
+</body>
+</html>

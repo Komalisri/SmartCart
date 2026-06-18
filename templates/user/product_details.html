@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a class="brand" href="/user-dashboard">SmartCart</a>
+
+        <div class="nav-links">
+            <a href="/user-dashboard">Home</a>
+            <a href="/user/products">Products</a>
+            <a href="/user/cart">Cart</a>
+            <a href="/user/my-orders">My Orders</a>
+            <a href="/user-logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <div class="detail-container">
+
+            <!-- Product Image -->
+            <div class="image-box">
+                <img src="/static/uploads/product_images/{{ product.image }}"
+                     alt="{{ product.name }}">
+            </div>
+
+            <!-- Product Info -->
+            <div class="info-box">
+
+                <p class="category">{{ product.category }}</p>
+
+                <h1>{{ product.name }}</h1>
+
+                <p class="rating">★★★★★ (4.8)</p>
+
+                <h2 class="price">₹{{ product.price }}</h2>
+
+                <p class="stock">✓ In Stock</p>
+
+                <p>{{ product.description }}</p>
+
+                <div class="buttons">
+                    <a href="/user/add-to-cart/{{ product.product_id }}"
+                       class="btn btn-primary">
+                        Add To Cart
+                    </a>
+
+                    <a href="/user/buy-now/{{ product.product_id }}"
+                       class="btn btn-secondary">
+                        Buy Now
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 SmartCart
+    </footer>
+
+</body>
+</html>

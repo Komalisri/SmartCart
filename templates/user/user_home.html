@@ -1,0 +1,87 @@
+{% extends "user/base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-shell">
+    <nav class="navbar">
+        <a class="brand" href="/user-dashboard">SmartCart</a>
+        <div class="nav-links">
+            <a href="/user/products">Browse Products</a>
+            <a href="/user/cart">Cart</a>
+            <a href="/user/my-orders">My Orders</a>
+            <a href="/user-logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p style="color:green;">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- Welcome Section -->
+            <section class="hero">
+                <p class="eyebrow">Welcome back</p>
+                <h2 class="title">Hello, {{ user_name }}!</h2>
+                <p class="subtitle">
+                    Shop your favorites, review your orders, and manage your cart in one place.
+                </p>
+            </section>
+
+            <!-- Moving Banner -->
+            <section class="banner-slider">
+                <div class="slider-track">
+                    
+                    <img src="{{ url_for('static', filename='uploads/product_images/coat.jpg') }}">
+                    <img src="{{ url_for('static', filename='uploads/product_images/Laptop.webp') }}">
+                    <img src="{{ url_for('static', filename='uploads/product_images/pinksari.webp') }}">
+                    <img src="{{ url_for('static', filename='uploads/product_images/headphones.webp') }}">
+                    <img src="{{ url_for('static', filename='uploads/product_images/trolley.webp') }}">
+
+                    <!-- Duplicate for smooth looping -->
+                    
+                    <img src="{{ url_for('static', filename='uploads/product_images/coat.jpg') }}">
+                    <img src="{{ url_for('static', filename='uploads/product_images/Laptop.webp') }}">
+                    <img src="{{ url_for('static', filename='uploads/product_images/pinksari.webp') }}">
+                    <img src="{{ url_for('static', filename='uploads/product_images/headphones.webp') }}">
+                    <img src="{{ url_for('static', filename='uploads/product_images/trolley.webp') }}">
+                </div>
+            </section>
+
+            <!-- Dashboard Cards -->
+            <section class="grid-3">
+                <article class="card">
+                    <h3>Browse Products</h3>
+                    <p>Explore curated items from every category and add what you love to your cart.</p>
+                    <a class="button-link btn-primary" href="/user/products">Go Shopping</a>
+                </article>
+
+                <article class="card">
+                    <h3>My Cart</h3>
+                    <p>Review selected items, update quantities, and proceed to checkout.</p>
+                    <a class="button-link btn-secondary" href="/user/cart">Open Cart</a>
+                </article>
+
+                <article class="card">
+                    <h3>My Orders</h3>
+                    <p>Track your previous purchases and view order history.</p>
+                    <a class="button-link btn-secondary" href="/user/my-orders">View Orders</a>
+                </article>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        © 2026 SmartCart
+    </footer>
+</div>
+
+{% endblock %}
+

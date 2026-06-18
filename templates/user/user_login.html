@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
+    <style>
+        :root {
+            --bg: #fffafc;
+            --panel: #ffffff;
+            --panel-2: #fff5f8;
+            --line: #ececf1;
+            --text: #111827;
+            --muted: #5f6b7a;
+            --accent: #ff3f6c;
+            --accent-2: #ff7aa2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top, rgba(192, 132, 252, 0.18), transparent 18%),
+                radial-gradient(circle at right, rgba(125, 211, 252, 0.16), transparent 22%),
+                linear-gradient(135deg, #ffffff 0%, #f8fbff 45%, #eef2ff 100%);
+        }
+
+        .page-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border-bottom: 1px solid #ececf1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .brand { color: #111827; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: #111827;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 18px 36px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border: 1px solid #ececf1;
+            border-radius: 24px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+            padding: 28px;
+            backdrop-filter: blur(10px);
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            margin: 0 0 6px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .flash {
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            background: #fff7fb;
+            border: 1px solid #f3d6e2;
+            color: #111827;
+            font-size: 14px;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            background: #ffffff;
+            color: var(--text);
+            padding: 12px 14px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 12px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(135deg, #ff4d79, #ff7aa2);
+            box-shadow: 0 10px 22px rgba(255, 79, 118, 0.22);
+            margin-top: 4px;
+        }
+
+        .link-row {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row;
+            gap: 2px;
+            flex-wrap: wrap;
+        }
+
+        .link-row a {
+            color: #ff3f6c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: #111827;
+            font-size: 13px;
+            padding: 16px 18px 24px;
+            border-top: 1px solid #ececf1;
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <nav class="navbar">
+            <a class="brand" href="/">SmartCart</a>
+            <div class="nav-links">
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/user-login">Login</a>
+                <a href="/user-register">Register</a>
+                <a href="/user-logout">Logout</a>
+            </div>
+        </nav>
+
+    <main class="main-content">
+    <div class="auth-card">
+        <div class="eyebrow">SmartCart</div>
+        <h2>Welcome back</h2>
+        <p class="subtitle">Sign in to continue shopping and manage your cart.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <p class="flash">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/user-login">
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button class="btn" type="submit">Login</button>
+        </form>
+
+        <p class="link-row">
+            <a href="/forgot-password">Forgot Password?</a>
+            <a href="/user-register">Create Account</a>
+        </p>
+        <!-- <p class="link-row">
+            <a href="/user-register">Create Account</a>
+        </p> -->
+    </div>
+    </main>
+    <footer class="footer">© 2026 SmartCart</footer>
+    </div>
+</body>
+</html>
+

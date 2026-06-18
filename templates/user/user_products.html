@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+    /* .product-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .product-card {
+        width: 200px;
+        border: 1px solid #ddd;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+        text-align: center;
+        background-color: #fff;
+        transition: 0.3s;
+    }
+
+    .product-card:hover {
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+        transform: translateY(-3px);
+    }
+
+    .product-card img {
+        width: 140px;
+        height: 100px;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+        margin: 5px 0;
+        font-size: 18px;
+    }
+
+    .product-card p {
+        margin: 2px 0;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .product-card a {
+        display: inline-block;
+        margin-top: 8px;
+        background-color: #007bff;
+        padding: 8px 12px;
+        border-radius: 5px;
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .product-card a:hover {
+        background-color: #0056b3;
+    } */
+
+     .product-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:25px;
+}
+
+.product-card{
+    background:#fff;
+    border-radius:15px;
+    padding:18px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.product-card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    border-radius:10px;
+    background:white;
+}
+
+.product-card h3{
+    margin-top:15px;
+    margin-bottom:5px;
+    font-size:22px;
+}
+
+.category{
+    color:gray;
+    font-size:14px;
+}
+
+.price{
+    color:#d97706;
+    font-size:24px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.card-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    padding:10px;
+    border-radius:6px;
+    color:white;
+    margin-top:8px;
+}
+
+.view{
+    background:#0097a7;
+}
+
+.cart{
+    background:#4ade80;
+}
+
+.buy{
+    background:#f59e0b;
+}
+</style>
+
+</head>
+<body>
+<div class="page-shell">
+    <nav class="navbar">
+        <a class="brand" href="/user-dashboard">SmartCart</a>
+        <div class="nav-links">
+            <a href="/user/products">Products</a>
+            <a href="/user/cart">Cart</a>
+            <a href="/user/my-orders">Orders</a>
+            <a href="/user-logout">Logout</a>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="container">
+
+<h2 class="title">All Products</h2>
+<p class="subtitle">Find what you need, then add it to your bag in a tap.</p>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p style="color:green;">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<!-- Search Bar -->
+<section class="panel" style="padding:14px; margin-bottom:16px;">
+<form method="GET" action="/user/products" style="display:grid; grid-template-columns: 1fr 180px auto; gap:10px; align-items:end;">
+    <div class="field"><label>Search</label><input type="text" name="search" placeholder="Search product..." value="{{ request.args.get('search', '') }}"></div>
+    <div class="field"><label>Category</label><select name="category">
+        <option value="">All Categories</option>
+
+        {% for cat in categories %}
+        <option value="{{ cat.category }}"
+            {% if request.args.get('category') == cat.category %} selected {% endif %}>
+            {{ cat.category }}
+        </option>
+        {% endfor %}
+    </select>
+
+    </select></div>
+    <button class="btn btn-primary" type="submit">Apply</button>
+</form>
+</section>
+
+<hr style="border-color: rgba(148,163,184,0.18);">
+
+
+
+
+        
+
+<div class="product-container">
+
+    {% for product in products %}
+
+    <div class="product-card">
+
+        <img src="/static/uploads/product_images/{{ product.image }}"
+             alt="{{ product.name }}">
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="category">{{ product.category }}</p>
+
+        <p class="price">₹{{ product.price }}</p>
+
+        <a href="/user/product/{{ product.product_id }}"
+           class="card-btn view">
+            View Details
+        </a>
+
+        <a href="/user/add-to-cart/{{ product.product_id }}"
+           class="card-btn cart">
+            Add To Cart
+        </a>
+
+        <a href="/user/buy-now/{{ product.product_id }}"
+           class="card-btn buy">
+            Buy Now
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+       
+    </main>
+    <footer class="footer">© 2026 SmartCart</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Address</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+    <nav class="navbar">
+        <a class="brand" href="/user-dashboard">SmartCart</a>
+        <div class="nav-links">
+            <a href="/user/products">Products</a>
+            <a href="/user/cart">Cart</a>
+            <a href="/user/my-orders">Orders</a>
+            <a href="/user-logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="grid-2" style="align-items:start; gap:18px;">
+                <section class="detail-card">
+                    <p class="eyebrow">Checkout</p>
+                    <h2 class="title">Delivery Address</h2>
+                    <p class="subtitle">Complete your shipping details to place the order securely.</p>
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                      {% for category, message in messages %}
+                        <p class="flash {% if category == 'success' %}flash-success{% else %}flash-danger{% endif %}">{{ message }}</p>
+                      {% endfor %}
+                    {% endwith %}
+
+                    <form method="POST" action="/user/checkout/address">
+                        <div class="field">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone Number</label>
+                            <input type="text" id="phone" name="phone" placeholder="9876543210" required>
+                        </div>
+                        <div class="field">
+                            <label for="address">Street Address</label>
+                            <textarea id="address" name="address" placeholder="House No., Street, Area" required></textarea>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" placeholder="Bangalore" required>
+                            </div>
+                            <div class="field">
+                                <label for="state">State</label>
+                                <input type="text" id="state" name="state" placeholder="Karnataka" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="pincode">Pincode</label>
+                            <input type="text" id="pincode" name="pincode" placeholder="560001" required>
+                        </div>
+
+                        <button class="btn btn-primary" type="submit">Place Order</button>
+                    </form>
+                </section>
+
+                <aside class="detail-card">
+                    <p class="eyebrow">Order Summary</p>
+                    <h3 class="title" style="font-size:1.35rem;">Secure checkout</h3>
+                    <p class="subtitle">Review your delivery details before moving to payment.</p>
+
+                    {% for pid, item in cart.items() %}
+                    <div class="card" style="padding:12px; border-radius:16px;">
+                        <strong>{{ item.name }}</strong>
+                        <p class="muted" style="margin:4px 0 0;">Qty: {{ item.quantity }} × ₹{{ item.price }}</p>
+                    </div>
+                    {% endfor %}
+
+                    <div class="card" style="padding:12px; border-radius:16px; background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.18);">
+                        <p class="muted" style="margin:0 0 6px;">Estimated total</p>
+                        <strong style="font-size:1.2rem; color:#bfdbfe;">₹{{ grand_total }}</strong>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">© 2026 SmartCart</footer>
+</div>
+</body>
+</html>

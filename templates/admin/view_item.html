@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Product Details | SmartCart{% endblock %}
+
+{% block content %}
+<main class="page-card">
+    <p class="eyebrow">Inventory Detail</p>
+    <h2>Product Details</h2>
+    <p class="subtitle">Review the product information before making changes.</p>
+
+    <div style="display:grid; gap:18px; align-items:center; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+        <img src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}" style="width:100%; max-width:260px; border-radius:18px; border:1px solid rgba(148,163,184,0.25); box-shadow:0 10px 25px rgba(15,23,42,0.35);">
+        <div style="display:grid; gap:10px;">
+            <p><strong>Name:</strong> {{ product.name }}</p>
+            <p><strong>Description:</strong> {{ product.description }}</p>
+            <p><strong>Category:</strong> {{ product.category }}</p>
+            <p><strong>Price:</strong> ₹{{ product.price }}</p>
+        </div>
+    </div>
+
+    <div class="actions" style="margin-top:16px;">
+        <a class="btn btn-secondary" href="/admin/item-list">Back to List</a>
+        <a class="btn btn-primary" href="/admin-dashboard">Back to Dashboard</a>
+    </div>
+</main>
+{% endblock %}

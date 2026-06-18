@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+    <nav class="navbar">
+        <a class="brand" href="/user-dashboard">SmartCart</a>
+        <div class="nav-links"><a href="/user/products">Products</a><a href="/user/cart">Cart</a><a href="/user/my-orders">Orders</a><a href="/user-logout">Logout</a></div>
+    </nav>
+    <main class="main-content"><div class="container">
+
+<h2 class="title">Your Cart</h2>
+<p class="subtitle">Select your items and move to checkout with confidence.</p>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p style="color:red;">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+{% if not cart %}
+    <p>Your cart is empty.</p>
+    <a href="/user/products">Shop Now</a>
+{% else %}
+
+<form method="GET" action="/user/checkout/address">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+        <label style="font-weight:bold;"><input type="checkbox" onclick="document.querySelectorAll('.cart-checkbox').forEach(c => c.checked = this.checked)" /> Select all</label>
+        <button type="submit" style="padding:10px 14px; border-radius:8px; border:none; background:#0ea5e9; color:white; cursor:pointer;">Pay Selected</button>
+    </div>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th style="width:40px;" >Select</th>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+
+    {% for pid, item in cart.items() %}
+    <tr>
+        <td><input class="cart-checkbox" type="checkbox" name="selected_items" value="{{ pid }}" /></td>
+        <td><img src="/static/uploads/product_images/{{ item.image }}" width="80"></td>
+        <td>{{ item.name }}</td>
+        <td>₹{{ item.price }}</td>
+
+        <td>
+            <a href="/user/cart/decrease/{{ pid }}"> - </a>
+            {{ item.quantity }}
+            <a href="/user/cart/increase/{{ pid }}"> + </a>
+        </td>
+
+        <td>₹{{ item.price * item.quantity }}</td>
+
+        <td><a href="/user/cart/remove/{{ pid }}">Remove</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<h3>Grand Total: ₹{{ grand_total }}</h3>
+
+<div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button type="submit" style="padding:10px 14px; border-radius:8px; border:none; background:#0ea5e9; color:white; cursor:pointer;">Pay Selected</button>
+    <a href="/user/products" style="padding:10px 14px; border-radius:8px; background:#e5e7eb; text-decoration:none; color:#111827;">Continue Shopping</a>
+</div>
+</form>
+
+{% endif %}
+
+</body>
+</html>

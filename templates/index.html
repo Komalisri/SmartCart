@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <a class="brand" href="/">SmartCart</a>
+            <div class="nav-links">
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/user-login">Login</a>
+                <a href="/user-register">Register</a>
+                <a href="/user-logout">Logout</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="container">
+
+                <!-- Hero -->
+                <section class="hero">
+                    <p class="eyebrow">Modern Shopping</p>
+                    <h1 class="title">Welcome to SmartCart</h1>
+                    <p class="subtitle">
+                        Shop smarter with our secure and user-friendly online store.
+                        Discover quality products, manage your orders, and enjoy a
+                        seamless checkout experience.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="/user-login" class="btn btn-primary">Shop Now</a>
+                        <a href="/about" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </section>
+
+                <!-- Categories -->
+                <section class="section">
+                    <h2>Shop by Category</h2>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>📱 Electronics</h3>
+                            <p>Latest gadgets and accessories at competitive prices.</p>
+                        </div>
+
+                        <div class="card">
+                            <h3>👕 Fashion</h3>
+                            <p>Trendy clothing and styles for every season.</p>
+                        </div>
+
+                        <div class="card">
+                            <h3>🏠 Home & Living</h3>
+                            <p>Upgrade your home with quality products.</p>
+                        </div>
+
+                        <div class="card">
+                            <h3>💻 Computers</h3>
+                            <p>Laptops, desktops, and accessories for work and gaming.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features -->
+                <section class="section">
+                    <h2>Why Choose SmartCart?</h2>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>🚚 Fast Delivery</h3>
+                            <p>Quick and reliable shipping to your doorstep.</p>
+                        </div>
+
+                        <div class="card">
+                            <h3>🔒 Secure Payments</h3>
+                            <p>Safe transactions with trusted payment gateways.</p>
+                        </div>
+
+                        <div class="card">
+                            <h3>⭐ Premium Quality</h3>
+                            <p>Products carefully selected for customer satisfaction.</p>
+                        </div>
+
+                        <div class="card">
+                            <h3>📞 24/7 Support</h3>
+                            <p>Our support team is always ready to assist you.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stats -->
+                <section class="section stats">
+                    <div class="card-grid">
+                        <div class="card">
+                            <h2>10K+</h2>
+                            <p>Happy Customers</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>5K+</h2>
+                            <p>Products Available</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>99%</h2>
+                            <p>Customer Satisfaction</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>24/7</h2>
+                            <p>Customer Support</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Testimonials -->
+                <section class="section">
+                    <h2>What Our Customers Say</h2>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <p>
+                                "Excellent service and super-fast delivery.
+                                Highly recommended!"
+                            </p>
+                            <strong>- Sarah</strong>
+                        </div>
+
+                        <div class="card">
+                            <p>
+                                "The website is easy to use and checkout was
+                                smooth and secure."
+                            </p>
+                            <strong>- James</strong>
+                        </div>
+
+                        <div class="card">
+                            <p>
+                                "Great product quality and responsive customer support."
+                            </p>
+                            <strong>- Emily</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Newsletter -->
+                <section class="section hero">
+                    <h2>Stay Updated</h2>
+                    <p>
+                        Subscribe to receive updates on new arrivals,
+                        discounts, and exclusive offers.
+                    </p>
+
+                    <form>
+                        <input type="email"
+                               placeholder="Enter your email"
+                               required>
+                        <button type="submit" class="btn btn-primary">
+                            Subscribe
+                        </button>
+                    </form>
+                </section>
+
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 SmartCart. All rights reserved.</p>
+            <p>Secure Shopping | Fast Delivery | Trusted by Thousands</p>
+        </footer>
+
+    </div>
+</body>
+</html>

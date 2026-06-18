@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Admin Dashboard | SmartCart{% endblock %}
+
+{% block content %}
+<main class="page-card">
+    <p class="eyebrow">Admin Control Center</p>
+    <h2>Welcome, {{ admin_name }}</h2>
+    <p class="subtitle">Manage your products, add new inventory, and review the current catalog from here.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="actions" style="justify-content:flex-start; flex-direction:column; align-items:stretch; gap:10px;">
+        <a class="btn btn-primary" href="/admin/add-item">Add Product</a>
+        <a class="btn btn-secondary" href="/admin/item-list">View All Products</a>
+        <a class="btn btn-secondary" href="/admin-logout">Logout</a>
+    </div>
+
+    <p class="hint">This is your admin dashboard for managing SmartCart inventory efficiently.</p>
+</main>
+{% endblock %}
